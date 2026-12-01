@@ -26,7 +26,6 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         closeButton
         position="bottom-right"
         expand
-        richColors
         toastOptions={{
           classNames: {
             toast: "ducky-toast",

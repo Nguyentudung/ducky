@@ -128,10 +128,10 @@ export const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-3 py-2 text-[13px] outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-3 py-2 text-[13px] outline-none transition-colors focus-visible:!outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       destructive
         ? "text-[var(--danger)] focus:bg-[var(--danger-soft)]"
-        : "text-[var(--text-primary)] focus:bg-[var(--accent-soft)] focus:text-[var(--accent-text)]",
+        : "text-[var(--text-primary)] focus:bg-[var(--secondary)] focus:text-[var(--secondary-foreground)]",
       className,
     )}
     {...props}

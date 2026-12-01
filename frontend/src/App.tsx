@@ -134,6 +134,22 @@ function DuckyAppShell() {
     navigate({ page: "problem", id: created.problem.id });
   };
 
+  const handleQuickSettingChange = useCallback(
+    async (patch: Partial<Pick<AppSettings, "theme" | "language">>) => {
+      try {
+        const next = await api.patchSettings(patch);
+        setSettings(next);
+        pushToast(t.toastSettingsSaved, "success");
+      } catch (err) {
+        pushToast(
+          err instanceof Error ? err.message : "Failed to save settings",
+          "error",
+        );
+      }
+    },
+    [pushToast, t.toastSettingsSaved],
+  );
+
   if (bootError) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
@@ -153,6 +169,8 @@ function DuckyAppShell() {
       onNewProblem={() => setCreateOpen(true)}
       onOpenWorkspace={() => void handleOpenWorkspace()}
       workspace={workspace}
+      settings={settings}
+      onQuickSettingChange={(patch) => void handleQuickSettingChange(patch)}
       t={t}
     >
       {route.page === "home" ? (

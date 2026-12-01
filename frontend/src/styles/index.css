@@ -59,7 +59,7 @@
   --card-foreground: #f1f1f1;
   --popover: #272727;
   --popover-foreground: #f1f1f1;
-  --primary: #337de0;
+  --primary: #1d5cc5;
   --primary-foreground: #ffffff;
   --secondary: #303030;
   --secondary-foreground: #dedede;
@@ -68,7 +68,7 @@
   --border: #303030;
   --sidebar: #242424;
   --sidebar-foreground: #b4b4b4;
-  --sidebar-primary: #337de0;
+  --sidebar-primary: #1d5cc5;
   --sidebar-accent: #303030;
   --bg-canvas: #1e1e1e;
   --bg-sidebar: #242424;
@@ -80,10 +80,10 @@
   --text-primary: #f1f1f1;
   --text-secondary: #b0b0b0;
   --text-muted: #777;
-  --accent: #4b8ee8;
-  --accent-hover: #6da3ee;
-  --accent-soft: rgba(75, 142, 232, 0.15);
-  --accent-text: #9cc4fb;
+  --accent: #1d5cc5;
+  --accent-hover: #174da4;
+  --accent-soft: rgba(29, 92, 197, 0.2);
+  --accent-text: #a9cbff;
   --success: #46b889;
   --success-soft: rgba(32, 118, 83, 0.72);
   --warning: #d4a04d;
@@ -176,27 +176,15 @@ textarea {
 .activity-level-3 { background: var(--activity-3); }
 .activity-level-4 { background: var(--activity-4); }
 
-[data-sonner-toaster] {
-  --normal-bg: var(--bg-surface);
-  --normal-border: var(--border-subtle);
-  --normal-text: var(--text-primary);
-  --success-bg: var(--bg-surface);
-  --success-border: var(--success);
-  --success-text: var(--text-primary);
-  --error-bg: var(--bg-surface);
-  --error-border: var(--danger);
-  --error-text: var(--text-primary);
-  --info-bg: var(--bg-surface);
-  --info-border: var(--accent);
-  --info-text: var(--text-primary);
-}
-
 .ducky-toast {
   border-radius: 10px !important;
   font-family: inherit !important;
 }
 
 .ducky-toast[data-styled="true"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
   box-shadow: none !important;
 }
 
@@ -205,43 +193,13 @@ textarea {
   line-height: 1.35 !important;
 }
 
-.ducky-toast-close {
-  border-color: var(--border-subtle) !important;
+.ducky-toast[data-styled="true"] [data-close-button] {
+  border-color: var(--border-strong) !important;
   background: var(--bg-surface) !important;
   color: var(--text-secondary) !important;
 }
 
-/* Sonner injects its own theme after app CSS. These more-specific rules preserve
-   the muted PocketBase-like palette when Ducky itself is in dark mode. */
-.dark [data-sonner-toast].ducky-toast[data-type="default"] {
-  background: #272727 !important;
-  border-color: #454545 !important;
-  color: #ededed !important;
-}
-
-.dark [data-sonner-toast].ducky-toast[data-type="success"] {
-  background: #1d3328 !important;
-  border-color: #2f7654 !important;
-  color: #c9f1dc !important;
-}
-
-.dark [data-sonner-toast].ducky-toast[data-type="info"] {
-  background: #1d2c3d !important;
-  border-color: #315f91 !important;
-  color: #d0e5ff !important;
-}
-
-.dark [data-sonner-toast].ducky-toast[data-type="error"] {
-  background: #382327 !important;
-  border-color: #85424b !important;
-  color: #ffd5da !important;
-}
-
-.dark [data-sonner-toast].ducky-toast[data-type="success"] [data-close-button],
-.dark [data-sonner-toast].ducky-toast[data-type="info"] [data-close-button],
-.dark [data-sonner-toast].ducky-toast[data-type="error"] [data-close-button],
-.dark [data-sonner-toast].ducky-toast[data-type="default"] [data-close-button] {
-  background: #252525 !important;
-  border-color: #4a4a4a !important;
-  color: #c8c8c8 !important;
-}
+.ducky-toast[data-type="success"] [data-icon] { color: var(--success); }
+.ducky-toast[data-type="info"] [data-icon] { color: var(--info); }
+.ducky-toast[data-type="warning"] [data-icon] { color: var(--warning); }
+.ducky-toast[data-type="error"] [data-icon] { color: var(--danger); }
