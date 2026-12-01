@@ -34,10 +34,9 @@ export function Dialog({
         <DialogPrimitive.Content
           aria-describedby={undefined}
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 flex max-h-[88vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl bg-[var(--bg-surface)] focus:outline-none",
+            "fixed left-1/2 top-1/2 z-50 flex max-h-[88vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] focus:outline-none",
             maxWidth,
           )}
-          style={{ boxShadow: "var(--shadow-modal)" }}
         >
           <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
             <div>
@@ -89,7 +88,7 @@ export function Tooltip({
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             sideOffset={6}
-            className="z-50 max-w-xs rounded-lg bg-[var(--text-primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--bg-surface)] shadow-md"
+            className="z-50 max-w-xs rounded-lg border border-[var(--border-strong)] bg-[var(--text-primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--bg-surface)]"
           >
             {content}
           </TooltipPrimitive.Content>
@@ -111,7 +110,7 @@ export const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 min-w-[11rem] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-1.5 backdrop-blur-md text-[var(--text-primary)] shadow-[var(--shadow-modal)]",
+        "z-50 min-w-[11rem] overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-1.5 backdrop-blur-md text-[var(--text-primary)]",
         className,
       )}
       {...props}

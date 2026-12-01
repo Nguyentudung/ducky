@@ -1,60 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f5f5f7;
-  --bg-sidebar: #fbfbfd;
+  /* shadcn-style semantic tokens keep every surface in the dashboard consistent. */
+  --pb-blue: #1d5cc5;
+  --background: #ffffff;
+  --foreground: #222a33;
+  --card: #ffffff;
+  --card-foreground: #222a33;
+  --popover: #ffffff;
+  --popover-foreground: #222a33;
+  --primary: #1d5cc5;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e8ed;
+  --secondary-foreground: #35404c;
+  --muted: #e6e9ed;
+  --muted-foreground: #64717e;
+  --border: #e1e5e9;
+  --sidebar: #fafbfc;
+  --sidebar-foreground: #61707e;
+  --sidebar-primary: #1d5cc5;
+  --sidebar-accent: #e3e7eb;
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #fafbfc;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2f2f7;
-  --bg-muted: #e5e5ea;
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.16);
-  --text-primary: #1d1d1f;
-  --text-secondary: #515154;
-  --text-muted: #86868b;
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --accent-soft: rgba(0, 113, 227, 0.1);
-  --accent-text: #0066cc;
-  --success: #1a7f37;
-  --success-soft: rgba(26, 127, 55, 0.1);
-  --warning: #9a6700;
-  --warning-soft: rgba(154, 103, 0, 0.1);
-  --danger: #cf222e;
-  --danger-soft: rgba(207, 34, 46, 0.1);
-  --info: #0969da;
-  --info-soft: rgba(9, 105, 218, 0.1);
-  --ring-focus: rgba(0, 113, 227, 0.28);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --bg-subtle: #e4e8ed;
+  --bg-muted: #d9dfe5;
+  --border-subtle: #e1e5e9;
+  --border-strong: #c7cfd7;
+  --text-primary: #222a33;
+  --text-secondary: #61707e;
+  --text-muted: #9aa6b1;
+  --accent: #1d5cc5;
+  --accent-hover: #184fa9;
+  --accent-soft: rgba(29, 92, 197, 0.11);
+  --accent-text: #174d9f;
+  --success: #1d805d;
+  --success-soft: rgba(29, 128, 93, 0.14);
+  --warning: #9b6817;
+  --warning-soft: rgba(155, 104, 23, 0.13);
+  --danger: #bd4050;
+  --danger-soft: rgba(189, 64, 80, 0.11);
+  --info: #1d69bb;
+  --info-soft: rgba(29, 105, 187, 0.11);
+  --ring-focus: rgba(29, 92, 197, 0.25);
+  --activity-0: #e5e9ed;
+  --activity-1: #c8d8ee;
+  --activity-2: #91b4e1;
+  --activity-3: #5b8bce;
+  --activity-4: #1d5cc5;
   color-scheme: light;
 }
 
 .dark {
-  --bg-canvas: #141416;
-  --bg-sidebar: #19191c;
-  --bg-surface: #1e1e22;
-  --bg-subtle: #27272c;
-  --bg-muted: #323238;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f5f5f7;
-  --text-secondary: #aeaeb2;
-  --text-muted: #7c7c82;
-  --accent: #0a84ff;
-  --accent-hover: #409cff;
-  --accent-soft: rgba(10, 132, 255, 0.15);
-  --accent-text: #64b5ff;
-  --success: #30d158;
-  --success-soft: rgba(48, 209, 88, 0.14);
-  --warning: #ffd60a;
-  --warning-soft: rgba(255, 214, 10, 0.14);
-  --danger: #ff453a;
-  --danger-soft: rgba(255, 69, 58, 0.14);
-  --info: #64d2ff;
-  --info-soft: rgba(100, 210, 255, 0.14);
-  --ring-focus: rgba(10, 132, 255, 0.35);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --pb-blue: #1d5cc5;
+  --background: #1e1e1e;
+  --foreground: #f1f1f1;
+  --card: #202020;
+  --card-foreground: #f1f1f1;
+  --popover: #272727;
+  --popover-foreground: #f1f1f1;
+  --primary: #337de0;
+  --primary-foreground: #ffffff;
+  --secondary: #303030;
+  --secondary-foreground: #dedede;
+  --muted: #2c2c2c;
+  --muted-foreground: #aaa;
+  --border: #303030;
+  --sidebar: #242424;
+  --sidebar-foreground: #b4b4b4;
+  --sidebar-primary: #337de0;
+  --sidebar-accent: #303030;
+  --bg-canvas: #1e1e1e;
+  --bg-sidebar: #242424;
+  --bg-surface: #202020;
+  --bg-subtle: #2d2d2d;
+  --bg-muted: #3a3a3a;
+  --border-subtle: #303030;
+  --border-strong: #484848;
+  --text-primary: #f1f1f1;
+  --text-secondary: #b0b0b0;
+  --text-muted: #777;
+  --accent: #4b8ee8;
+  --accent-hover: #6da3ee;
+  --accent-soft: rgba(75, 142, 232, 0.15);
+  --accent-text: #9cc4fb;
+  --success: #46b889;
+  --success-soft: rgba(32, 118, 83, 0.72);
+  --warning: #d4a04d;
+  --warning-soft: rgba(150, 104, 26, 0.3);
+  --danger: #e2737e;
+  --danger-soft: rgba(167, 55, 66, 0.28);
+  --info: #78adf0;
+  --info-soft: rgba(44, 103, 177, 0.34);
+  --ring-focus: rgba(75, 142, 232, 0.35);
+  --activity-0: #333333;
+  --activity-1: #254c7b;
+  --activity-2: #3268a6;
+  --activity-3: #3e82d0;
+  --activity-4: #4b8ee8;
   color-scheme: dark;
 }
 
@@ -71,7 +114,7 @@ body,
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: var(--background);
   color: var(--text-primary);
   font-family:
     "Inter",
@@ -117,4 +160,88 @@ textarea {
 ::selection {
   background-color: var(--accent-soft);
   color: var(--text-primary);
+}
+
+.activity-cell {
+  display: block;
+  height: 10px;
+  width: 10px;
+  border-radius: 2px;
+  background: var(--activity-0);
+}
+
+.activity-level-0 { background: var(--activity-0); }
+.activity-level-1 { background: var(--activity-1); }
+.activity-level-2 { background: var(--activity-2); }
+.activity-level-3 { background: var(--activity-3); }
+.activity-level-4 { background: var(--activity-4); }
+
+[data-sonner-toaster] {
+  --normal-bg: var(--bg-surface);
+  --normal-border: var(--border-subtle);
+  --normal-text: var(--text-primary);
+  --success-bg: var(--bg-surface);
+  --success-border: var(--success);
+  --success-text: var(--text-primary);
+  --error-bg: var(--bg-surface);
+  --error-border: var(--danger);
+  --error-text: var(--text-primary);
+  --info-bg: var(--bg-surface);
+  --info-border: var(--accent);
+  --info-text: var(--text-primary);
+}
+
+.ducky-toast {
+  border-radius: 10px !important;
+  font-family: inherit !important;
+}
+
+.ducky-toast[data-styled="true"] {
+  box-shadow: none !important;
+}
+
+.ducky-toast-title {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+.ducky-toast-close {
+  border-color: var(--border-subtle) !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Sonner injects its own theme after app CSS. These more-specific rules preserve
+   the muted PocketBase-like palette when Ducky itself is in dark mode. */
+.dark [data-sonner-toast].ducky-toast[data-type="default"] {
+  background: #272727 !important;
+  border-color: #454545 !important;
+  color: #ededed !important;
+}
+
+.dark [data-sonner-toast].ducky-toast[data-type="success"] {
+  background: #1d3328 !important;
+  border-color: #2f7654 !important;
+  color: #c9f1dc !important;
+}
+
+.dark [data-sonner-toast].ducky-toast[data-type="info"] {
+  background: #1d2c3d !important;
+  border-color: #315f91 !important;
+  color: #d0e5ff !important;
+}
+
+.dark [data-sonner-toast].ducky-toast[data-type="error"] {
+  background: #382327 !important;
+  border-color: #85424b !important;
+  color: #ffd5da !important;
+}
+
+.dark [data-sonner-toast].ducky-toast[data-type="success"] [data-close-button],
+.dark [data-sonner-toast].ducky-toast[data-type="info"] [data-close-button],
+.dark [data-sonner-toast].ducky-toast[data-type="error"] [data-close-button],
+.dark [data-sonner-toast].ducky-toast[data-type="default"] [data-close-button] {
+  background: #252525 !important;
+  border-color: #4a4a4a !important;
+  color: #c8c8c8 !important;
 }

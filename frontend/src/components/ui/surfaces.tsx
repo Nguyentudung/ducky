@@ -12,7 +12,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-shadow focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--ring-focus)] focus:outline-none disabled:opacity-50",
+      "h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--ring-focus)] focus:outline-none disabled:opacity-50",
       className,
     )}
     {...props}
@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-shadow focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--ring-focus)] focus:outline-none disabled:opacity-50",
+      "w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--ring-focus)] focus:outline-none disabled:opacity-50",
       className,
     )}
     {...props}

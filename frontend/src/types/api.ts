@@ -89,10 +89,19 @@ export interface DashboardStats {
   not_started: number;
   review: number;
   completion_percent: number;
+  activity: ActivityDay[];
+  current_streak: number;
+  longest_streak: number;
+  active_days: number;
   recent: Problem[];
   modified: Problem[];
   platforms: string[];
   tags: string[];
+}
+
+export interface ActivityDay {
+  date: string;
+  count: number;
 }
 
 export interface WorkspaceStatus {

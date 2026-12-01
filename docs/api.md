@@ -18,7 +18,7 @@ Error responses share a consistent envelope:
 ## Endpoints
 
 - `GET /api/health` — Server status, version, bind host/port, SQLite connectivity.
-- `GET /api/dashboard` — Aggregate counts (`total`, `solved`, `in_progress`, `not_started`, `review`, `completion_percent`), `recent`, `modified`, `platforms`, `tags`, and current `workspace` status.
+- `GET /api/dashboard` — Aggregate counts (`total`, `solved`, `in_progress`, `not_started`, `review`, `completion_percent`), contribution data (`activity` as dated event counts, `current_streak`, `longest_streak`, `active_days`), `recent`, `modified`, `platforms`, `tags`, and current `workspace` status. Creating or updating a problem, adding a source file, and generating a README contribute to activity.
 - `GET /api/problems` — Query parameters: `search`, `status`, `difficulty`, `language`, `platform`, `tag`, `sort` (`modified|created|title|difficulty|status`), `dir` (`asc|desc`).
 - `POST /api/problems` — Create problem metadata and generate workspace folder + `README.md` + source files.
 - `GET /api/problems/:id` — Problem details and discovered workspace files (`?open=1` records recent activity).

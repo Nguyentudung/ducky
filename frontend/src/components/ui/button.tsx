@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap active:scale-[0.98] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--ring-focus)]",
+  "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--ring-focus)]",
   {
     variants: {
       variant: {
         primary:
-          "rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] shadow-[0_1px_2px_rgba(0,0,0,0.12)]",
+          "rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]",
         secondary:
-          "rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] shadow-[var(--shadow-sm)]",
+          "rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",
         ghost:
           "rounded-[10px] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
         danger:
-          "rounded-full bg-[var(--danger)] text-white hover:opacity-90 shadow-[0_1px_2px_rgba(0,0,0,0.12)]",
+          "rounded-lg bg-[var(--danger)] text-white hover:opacity-90",
       },
       size: {
         sm: "h-9 px-3.5 text-[13px]",

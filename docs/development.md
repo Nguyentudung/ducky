@@ -4,7 +4,7 @@
 
 - `crates/ducky-core`: Pure domain models, validation, SQLite migrations/repositories, and safe workspace filesystem operations.
 - `crates/ducky-server`: Axum HTTP server, security middleware, `rust-embed` asset serving, CLI, and OS shell adapters.
-- `frontend`: React + TypeScript + Vite + Tailwind CSS + Hugeicons SPA.
+- `frontend`: React + TypeScript + Vite 8 + Tailwind CSS + Hugeicons SPA. Vite 8 requires Node.js 20.19+ or 22.12+.
 
 ## Development Workflow
 

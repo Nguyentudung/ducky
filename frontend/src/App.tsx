@@ -158,6 +158,7 @@ function DuckyAppShell() {
       {route.page === "home" ? (
         <HomePage
           t={t}
+          locale={locale}
           refreshKey={refreshKey}
           onNavigate={navigate}
           onNewProblem={() => setCreateOpen(true)}

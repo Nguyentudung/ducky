@@ -155,6 +155,11 @@ mod tests {
         assert_eq!(dash.total, 1);
         assert_eq!(dash.solved, 1);
         assert_eq!(dash.recent.len(), 1);
+        assert_eq!(dash.activity.len(), 1);
+        assert_eq!(dash.activity[0].count, 4);
+        assert_eq!(dash.current_streak, 1);
+        assert_eq!(dash.longest_streak, 1);
+        assert_eq!(dash.active_days, 1);
 
         let filtered = list_problems(
             &pool,

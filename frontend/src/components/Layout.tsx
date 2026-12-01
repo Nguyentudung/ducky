@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Code2,
   FolderOpen,
@@ -10,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Icon } from "./Icon";
-import { Button, Tooltip, cn } from "./ui";
+import { Button, Separator, Tooltip, cn } from "./ui";
 import type { TranslationDict } from "../i18n/translations";
 import type { WorkspaceStatus } from "../types/api";
 
@@ -40,6 +41,17 @@ export function Layout({
   children,
 }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const reduceMotion = useReducedMotion() ?? false;
+  const routeKey = route.page === "problem"
+    ? `problem-${route.id}`
+    : route.page === "settings"
+      ? `settings-${route.tab ?? "index"}`
+      : route.page;
+  const pageLabel = route.page === "home"
+    ? t.navHome
+    : route.page === "settings"
+      ? t.navSettings
+      : t.navProblems;
 
   const navItems: Array<{
     key: "home" | "problems" | "settings";
@@ -75,7 +87,7 @@ export function Layout({
     <div className="flex h-full flex-col justify-between px-3 py-4">
       <div>
         {/* Brand Identity */}
-        <div className="flex items-center justify-between px-2 pb-5">
+        <div className="-mx-3 -mt-4 mb-3 flex h-10 items-center justify-between bg-[var(--pb-blue)] px-4">
           <button
             type="button"
             onClick={() => {
@@ -87,20 +99,20 @@ export function Layout({
             <img
               src="/logo.png"
               alt="Ducky"
-              className="h-8 w-8 rounded-lg object-contain transition-transform duration-150 group-hover:scale-[1.03]"
+              className="h-6 w-6 rounded-md object-contain"
             />
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+              <div className="text-[14px] font-semibold tracking-tight text-white leading-tight">
                 {t.appName}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] leading-snug mt-0.5">
+              <div className="hidden text-[11px] leading-snug text-white/70">
                 {t.tagline}
               </div>
             </div>
           </button>
           <button
             type="button"
-            className="rounded-full p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden cursor-pointer"
+            className="rounded-md p-1.5 text-white/75 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
             onClick={() => setMobileOpen(false)}
             aria-label={t.close}
           >
@@ -134,18 +146,26 @@ export function Layout({
                 setMobileOpen(false);
               }}
               className={cn(
-                "flex w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer",
+                "relative flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer",
                 item.active
-                  ? "bg-[var(--accent-soft)] text-[var(--accent-text)]"
+                  ? "text-[var(--text-primary)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
               )}
             >
+              {item.active ? (
+                <motion.span
+                  layoutId="active-navigation-item"
+                  className="absolute inset-0 rounded-lg bg-[var(--sidebar-accent)]"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              ) : null}
               <Icon
                 icon={item.icon}
                 size={16}
                 strokeWidth={item.active ? 2 : 1.75}
+                className="relative"
               />
-              <span>{item.label}</span>
+              <span className="relative">{item.label}</span>
             </button>
           ))}
         </nav>
@@ -212,36 +232,62 @@ export function Layout({
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-svh bg-[var(--background)] text-[var(--foreground)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-[244px] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] lg:block">
+      <aside className="hidden w-[260px] shrink-0 border-r border-[var(--border)] bg-[var(--sidebar)] lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Drawer */}
-      {mobileOpen ? (
-        <div
-          className="fixed inset-0 z-40 flex bg-black/35 backdrop-blur-[2px] lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        >
-          <aside
-            className="h-full w-64 border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)]"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            className="fixed inset-0 z-40 flex bg-black/35 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setMobileOpen(false)}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
-            {sidebarContent}
-          </aside>
-        </div>
-      ) : null}
+            <motion.aside
+              className="h-full w-64 border-r border-[var(--border)] bg-[var(--sidebar)]"
+              onClick={(e) => e.stopPropagation()}
+              initial={reduceMotion ? false : { x: -20 }}
+              animate={{ x: 0 }}
+              exit={{ x: -20 }}
+              transition={{ type: "spring", stiffness: 400, damping: 34 }}
+            >
+              {sidebarContent}
+            </motion.aside>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="flex min-w-0 flex-1 flex-col bg-[var(--pb-blue)]">
+        <header className="hidden h-10 shrink-0 items-center justify-between border-b border-white/15 bg-[var(--pb-blue)] px-6 lg:flex">
+          <div className="flex min-w-0 items-center gap-3 text-[13px]">
+            <span className="font-medium text-white/70">{t.appName}</span>
+            <Separator orientation="vertical" className="bg-white/25" />
+            <span className="truncate font-medium text-white">{pageLabel}</span>
+          </div>
+          <div className="flex items-center gap-2 text-[12px] text-white/75">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: workspace?.valid ? "#bfe8d7" : "#ffe0a4" }}
+              aria-hidden="true"
+            />
+            {workspace?.valid ? t.workspaceHealthy : t.workspaceWarning}
+          </div>
+        </header>
+
+        <header className="sticky top-0 z-30 flex h-10 items-center justify-between border-b border-white/15 bg-[var(--pb-blue)] px-4 lg:hidden">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+              className="rounded-lg p-1.5 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
             >
               <Icon icon={Menu} size={19} />
             </button>
@@ -250,19 +296,31 @@ export function Layout({
               alt="Ducky"
               className="h-6 w-6 rounded-md object-contain"
             />
-            <span className="text-[14px] font-semibold tracking-tight">
+            <span className="text-[14px] font-semibold tracking-tight text-white">
               {t.appName}
             </span>
           </div>
-          <Button size="sm" variant="primary" onClick={onNewProblem}>
+          <Button size="sm" variant="primary" className="bg-white text-[var(--pb-blue)] hover:bg-white/90" onClick={onNewProblem}>
             <Icon icon={Plus} size={14} />
             {t.newProblem}
           </Button>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
-          {children}
-        </main>
+        <div className="flex min-h-0 flex-1 flex-col bg-[var(--background)] lg:rounded-tl-[22px]">
+          <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-6 sm:px-7 sm:py-7 lg:px-8 lg:py-8">
+            <AnimatePresence mode="wait" initial={!reduceMotion}>
+              <motion.div
+                key={routeKey}
+                initial={reduceMotion ? false : { opacity: 0, y: 8, filter: "blur(2px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -5, filter: "blur(1px)" }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+        </div>
       </div>
     </div>
   );

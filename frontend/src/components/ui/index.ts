@@ -12,6 +12,7 @@ export {
 } from "./select";
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
 export { Switch, Checkbox } from "./controls";
+export { Separator } from "./separator";
 export {
   Dialog,
   Tooltip,

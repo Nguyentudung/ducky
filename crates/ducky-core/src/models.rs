@@ -111,6 +111,12 @@ pub struct ProblemQuery {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct ActivityDay {
+    pub date: String,
+    pub count: i64,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct DashboardStats {
     pub total: i64,
     pub solved: i64,
@@ -118,6 +124,10 @@ pub struct DashboardStats {
     pub not_started: i64,
     pub review: i64,
     pub completion_percent: f64,
+    pub activity: Vec<ActivityDay>,
+    pub current_streak: i64,
+    pub longest_streak: i64,
+    pub active_days: i64,
     pub recent: Vec<Problem>,
     pub modified: Vec<Problem>,
     pub platforms: Vec<String>,

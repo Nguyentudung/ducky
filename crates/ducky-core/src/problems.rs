@@ -1,8 +1,8 @@
 use crate::error::{CoreError, CoreResult};
 use crate::languages::{get_language, list_languages};
 use crate::models::{
-    AddProblemFileInput, CreateProblemInput, DashboardStats, GenerateReadmeInput, Problem,
-    ProblemDetail, ProblemQuery, UpdateProblemInput, WorkspaceFile,
+    ActivityDay, AddProblemFileInput, CreateProblemInput, DashboardStats, GenerateReadmeInput,
+    Problem, ProblemDetail, ProblemQuery, UpdateProblemInput, WorkspaceFile,
 };
 use crate::settings::get_settings;
 use crate::templates::{render_readme, resolve_readme_template, resolve_source_content};
@@ -20,6 +20,19 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 const SELECT_PROBLEM: &str = "SELECT id, identifier, title, description, platform, url, difficulty, tags, status, languages, workspace_path, folder_name, notes, created_at, updated_at, last_opened_at FROM problems";
+
+async fn record_practice_activity(
+    pool: &SqlitePool,
+    problem_id: i64,
+    kind: &str,
+) -> CoreResult<()> {
+    sqlx::query("INSERT INTO practice_activity(problem_id, kind) VALUES (?1, ?2)")
+        .bind(problem_id)
+        .bind(kind)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
 
 fn row_to_problem(r: &sqlx::sqlite::SqliteRow) -> CoreResult<Problem> {
     let tags_raw: String = r.get(7);
@@ -208,6 +221,8 @@ pub async fn create_problem(
             return Err(err.into());
         }
     };
+
+    record_practice_activity(pool, id, "created").await?;
 
     get_problem_detail(pool, id, false).await
 }
@@ -425,6 +440,8 @@ pub async fn update_problem(
     .execute(pool)
     .await?;
 
+    record_practice_activity(pool, id, "updated").await?;
+
     get_problem(pool, id).await
 }
 
@@ -502,6 +519,8 @@ pub async fn add_problem_file(
         .await?;
     }
 
+    record_practice_activity(pool, id, "file_added").await?;
+
     Ok(created)
 }
 
@@ -522,7 +541,8 @@ pub async fn generate_problem_readme(
         Path::new(&problem.workspace_path),
         &rendered,
         input.overwrite,
-    )
+    )?;
+    record_practice_activity(pool, id, "readme_generated").await
 }
 
 pub async fn dashboard_stats(pool: &SqlitePool) -> CoreResult<DashboardStats> {
@@ -548,6 +568,60 @@ pub async fn dashboard_stats(pool: &SqlitePool) -> CoreResult<DashboardStats> {
     } else {
         0.0
     };
+
+    let activity_rows = sqlx::query(
+        "SELECT DATE(occurred_at) AS activity_date, COUNT(*) AS activity_count
+         FROM practice_activity
+         WHERE occurred_at >= DATE('now', '-364 days')
+         GROUP BY DATE(occurred_at)
+         ORDER BY activity_date ASC",
+    )
+    .fetch_all(pool)
+    .await?;
+    let activity = activity_rows
+        .into_iter()
+        .map(|row| ActivityDay {
+            date: row.get(0),
+            count: row.get(1),
+        })
+        .collect::<Vec<_>>();
+
+    let current_streak: i64 = sqlx::query_scalar(
+        "WITH RECURSIVE streak(day) AS (
+             SELECT DATE('now')
+             WHERE EXISTS (
+                 SELECT 1 FROM practice_activity WHERE DATE(occurred_at) = DATE('now')
+             )
+             UNION ALL
+             SELECT DATE(day, '-1 day')
+             FROM streak
+             WHERE EXISTS (
+                 SELECT 1 FROM practice_activity WHERE DATE(occurred_at) = DATE(day, '-1 day')
+             )
+         )
+         SELECT COUNT(*) FROM streak",
+    )
+    .fetch_one(pool)
+    .await?;
+
+    let longest_streak: i64 = sqlx::query_scalar(
+        "WITH active_days AS (
+             SELECT DISTINCT DATE(occurred_at) AS day FROM practice_activity
+         ), grouped AS (
+             SELECT day, JULIANDAY(day) - ROW_NUMBER() OVER (ORDER BY day) AS grouping
+             FROM active_days
+         ), streaks AS (
+             SELECT COUNT(*) AS length FROM grouped GROUP BY grouping
+         )
+         SELECT COALESCE(MAX(length), 0) FROM streaks",
+    )
+    .fetch_one(pool)
+    .await?;
+
+    let active_days: i64 =
+        sqlx::query_scalar("SELECT COUNT(DISTINCT DATE(occurred_at)) FROM practice_activity")
+            .fetch_one(pool)
+            .await?;
 
     let recent_rows = sqlx::query(
         "SELECT p.id, p.identifier, p.title, p.description, p.platform, p.url, p.difficulty, p.tags,
@@ -594,6 +668,10 @@ pub async fn dashboard_stats(pool: &SqlitePool) -> CoreResult<DashboardStats> {
         not_started,
         review,
         completion_percent,
+        activity,
+        current_streak,
+        longest_streak,
+        active_days,
         recent: recent_rows
             .iter()
             .map(row_to_problem)
