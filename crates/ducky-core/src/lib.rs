@@ -308,6 +308,10 @@ mod tests {
         assert_eq!(readme.content, "# Custom {{title}}");
 
         migrated_pool.close().await;
+        // Keep the database handle out of scope before removing the temporary directory.
+        // Windows refuses to remove SQLite files while the pool value still exists, even
+        // after all of its connections have been closed.
+        drop(migrated_pool);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
