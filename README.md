@@ -2,7 +2,30 @@
 
 **Make coding feel easier.**
 
-Ducky is a lightweight, single-binary programming practice workspace manager. It starts a local Rust HTTP server, serves an embedded web interface, opens your browser automatically, and keeps your problems, starter files, and notes organized on disk without trying to be an IDE.
+[![CI](https://github.com/Nguyentudung/ducky/actions/workflows/ci.yml/badge.svg)](https://github.com/Nguyentudung/ducky/actions/workflows/ci.yml)
+[![Release](https://github.com/Nguyentudung/ducky/actions/workflows/release.yml/badge.svg)](https://github.com/Nguyentudung/ducky/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/Nguyentudung/ducky?display_name=tag&sort=semver)](https://github.com/Nguyentudung/ducky/releases)
+[![License](https://img.shields.io/github/license/Nguyentudung/ducky)](LICENSE)
+
+Ducky là một workspace luyện lập trình chạy cục bộ, gọn nhẹ và đóng gói thành một binary Rust duy nhất. Ứng dụng khởi động HTTP server trên máy, tự mở giao diện web trong trình duyệt và lưu bài tập, mã nguồn, ghi chú trực tiếp vào workspace của bạn — không cố gắng trở thành một IDE đầy đủ.
+
+## Chức năng chính
+
+- **Dashboard luyện tập:** xem tổng số bài, trạng thái bài tập, hoạt động theo ngày, streak hiện tại/kỷ lục và biểu đồ thống kê tuần.
+- **Quản lý bài tập:** tạo, tìm kiếm, lọc, sắp xếp, cập nhật trạng thái/độ khó/nền tảng/tag và xoá bài tập.
+- **Workspace thật trên ổ đĩa:** tự tạo thư mục bài tập, `README.md` và file khởi đầu cho C, C++, Python, Rust, Java hoặc ngôn ngữ tự khai báo.
+- **Trang chi tiết bài:** xem danh sách file, mở thư mục workspace, thêm file nguồn và tạo lại README từ template.
+- **Template và ngôn ngữ:** quản lý template README/source và cấu hình ngôn ngữ mặc định cho bài mới.
+- **Cài đặt cá nhân:** đổi workspace, theme Sáng/Tối/System, ngôn ngữ Việt/English và các tuỳ chọn bố cục file.
+- **Lưu trữ bền vững:** metadata được lưu bằng SQLite; có migration cho dữ liệu phiên bản cũ và ghi nhận lịch sử truy cập/luyện tập.
+- **An toàn filesystem:** tạo file không ghi đè, thao tác atomic và kiểm tra path traversal/symlink escape trước khi ghi hoặc xoá.
+- **Giao diện hiện đại:** responsive, chuyển trang có animation, toast theo theme, lịch hoạt động kiểu GitHub và giao diện shadcn-inspired.
+
+## Kiến trúc nhanh
+
+- **Backend:** Rust, Axum, Tokio, SQLx/SQLite.
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS và Radix UI primitives.
+- **Đóng gói:** frontend được build vào `frontend/dist/`, sau đó Rust binary embed toàn bộ static assets để người dùng chỉ cần chạy một file.
 
 ## Highlights
 
@@ -70,6 +93,8 @@ cargo build --release
 ```
 
 Or run `./scripts/build.sh`.
+
+Mỗi push hoặc pull request đều được GitHub Actions kiểm tra tự động trên Linux, Windows và macOS. Workflow sẽ cài frontend dependencies, type-check/build giao diện, chạy toàn bộ Rust tests, build release binary và lưu binary của từng hệ điều hành làm artifact. Khi tạo tag dạng `v*`, workflow Release sẽ đóng gói thêm các bản Linux, Windows và macOS (Intel/Apple Silicon) rồi tạo GitHub Release.
 
 ## Documentation
 
